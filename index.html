@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flood & Hydraulic DSS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ TOP NAVBAR ============ -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🌊</div>
+    <div class="brand-text">
+      <h1>FLOOD &amp; HYDRAULIC DSS</h1>
+      <p class="brand-sub">WebGIS Decision Support System</p>
+      <p class="brand-tag">Smart Modeling • Accurate Analysis • Better Decisions</p>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" style="--btn-color:#f5821f"><span>📊</span>Dashboard</button>
+    <button class="nav-btn" style="--btn-color:#8b5cf6"><span>🗂️</span>Projects</button>
+    <button class="nav-btn" style="--btn-color:#2f78e0"><span>🗄️</span>Data Manager</button>
+    <button class="nav-btn" style="--btn-color:#17b8a6"><span>📈</span>Analysis</button>
+    <button class="nav-btn" style="--btn-color:#22a559"><span>⛰️</span>Modeling</button>
+    <button class="nav-btn" style="--btn-color:#f0932b"><span>🧮</span>Results</button>
+    <button class="nav-btn" style="--btn-color:#e0356b"><span>📑</span>Reports</button>
+    <button class="nav-btn" style="--btn-color:#7c3aed"><span>🌐</span>WebGIS</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <span class="icon-btn">⚙️</span>
+    <span class="icon-btn">☀️</span>
+    <span class="icon-btn">🔔<span class="badge">5</span></span>
+    <div class="user-chip">
+      <span class="avatar">🧑</span>
+      <div class="user-text">
+        <strong>Admin User</strong>
+        <small>Administrator</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ APP BODY ============ -->
+<div class="app-body">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span>MAIN MODULES</span>
+      <span class="chev">⌄</span>
+    </div>
+    <ul class="module-list">
+      <li class="module-item active">
+        <span class="module-icon" style="background:#fde3e3;color:#e0356b">🏠</span>
+        <div><strong>Dashboard</strong><small>Overview &amp; Summary</small></div>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#ffe9d6;color:#f5821f">🏔️</span>
+        <div><strong>Terrain Analysis</strong><small>DEM, Slope, Aspect</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e1eefe;color:#2f78e0">💧</span>
+        <div><strong>Hydrology Analysis</strong><small>Flow, Stream, Watershed</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e3f6ee;color:#22a559">🌧️</span>
+        <div><strong>Rainfall Analysis</strong><small>Rainfall, IDF, Hyetograph</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e1eefe;color:#2f78e0">🌊</span>
+        <div><strong>Flood Modeling</strong><small>HEC-HMS &amp; HEC-RAS</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e6f0fb;color:#3b82f6">🏗️</span>
+        <div><strong>Hydraulic Modeling</strong><small>1D / 2D Simulation</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#fde3e3;color:#e0356b">🛡️</span>
+        <div><strong>Risk Assessment</strong><small>Flood Risk Mapping</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e1eefe;color:#2f78e0">🧩</span>
+        <div><strong>Drainage Design</strong><small>Drainage &amp; Structures</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#f1e9fe;color:#7c3aed">⚙️</span>
+        <div><strong>Scenario Manager</strong><small>What-if Scenarios</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e6f0fb;color:#3b82f6">🗺️</span>
+        <div><strong>Maps &amp; Layers</strong><small>Manage GIS Layers</small></div>
+        <span class="chev">›</span>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e3f6ee;color:#22a559">🗄️</span>
+        <div><strong>Data Manager</strong><small>Upload &amp; Manage Data</small></div>
+      </li>
+      <li class="module-item">
+        <span class="module-icon" style="background:#e3f6ee;color:#22a559">📄</span>
+        <div><strong>Report Generation</strong><small>PDF, Excel, Maps</small></div>
+      </li>
+    </ul>
+
+    <div class="sidebar-hero">
+      <div class="hero-sun"></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <!-- STAT CARDS -->
+    <section class="stat-row">
+      <div class="stat-card" style="--c1:#7dd3d8;--c2:#22a1b0">
+        <span class="stat-icon">🌊</span>
+        <div class="stat-label">WATERSHEDS</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">Total Delineated</div>
+      </div>
+      <div class="stat-card" style="--c1:#4d94f2;--c2:#2563eb">
+        <span class="stat-icon">🗺️</span>
+        <div class="stat-label">TOTAL AREA</div>
+        <div class="stat-value">312.45 <small>km²</small></div>
+        <div class="stat-sub">Project Area</div>
+      </div>
+      <div class="stat-card" style="--c1:#26c6c1;--c2:#0d9c95">
+        <span class="stat-icon">🌧️</span>
+        <div class="stat-label">MAX RAINFALL (24H)</div>
+        <div class="stat-value">256 <small>mm</small></div>
+        <div class="stat-sub">IMD Data (44 Years)</div>
+      </div>
+      <div class="stat-card" style="--c1:#ff9d4d;--c2:#f5721f">
+        <span class="stat-icon">🌀</span>
+        <div class="stat-label">PEAK DISCHARGE (100 YR)</div>
+        <div class="stat-value">1,245.50 <small>m³/s</small></div>
+        <div class="stat-sub">At Outlet</div>
+      </div>
+      <div class="stat-card" style="--c1:#3fbf6f;--c2:#1e9e4f">
+        <span class="stat-icon">🏙️</span>
+        <div class="stat-label">FLOODED AREA (100 YR)</div>
+        <div class="stat-value">28.65 <small>sq km</small></div>
+        <div class="stat-sub">Total Inundation</div>
+      </div>
+      <div class="stat-card" style="--c1:#ff6b6b;--c2:#e02020">
+        <span class="stat-icon">⚠️</span>
+        <div class="stat-label">RISK LEVEL (MAX)</div>
+        <div class="stat-value" style="font-size:22px">VERY HIGH</div>
+        <div class="stat-sub">Critical Zone</div>
+      </div>
+    </section>
+
+    <!-- MAP + RIGHT PANEL -->
+    <section class="middle-row">
+
+      <!-- MAP -->
+      <div class="panel map-panel">
+        <div class="map-canvas">
+          <div class="legend">
+            <div class="legend-title">FLOOD DEPTH (m)</div>
+            <div class="legend-item"><span class="swatch" style="background:#e02020"></span>&gt; 5.0</div>
+            <div class="legend-item"><span class="swatch" style="background:#f5721f"></span>3.0 - 5.0</div>
+            <div class="legend-item"><span class="swatch" style="background:#f7c331"></span>2.0 - 3.0</div>
+            <div class="legend-item"><span class="swatch" style="background:#a4d94a"></span>1.0 - 2.0</div>
+            <div class="legend-item"><span class="swatch" style="background:#3ee0c8"></span>0.5 - 1.0</div>
+            <div class="legend-item"><span class="swatch" style="background:#3fa0e8"></span>0.2 - 0.5</div>
+            <div class="legend-item"><span class="swatch" style="background:#123a8c"></span>&lt; 0.2</div>
+          </div>
+
+          <div class="map-label upstream">📍 Upstream</div>
+          <div class="map-label outlet">📍 Outlet</div>
+          <div class="map-label sub1">Sub-Basin 01</div>
+          <div class="map-label sub2">Sub-Basin 02</div>
+
+          <div class="map-scale">
+            <span>0</span><span>2</span><span>4</span><span>6 km</span>
+          </div>
+          <div class="map-coords">Lat: 25.59° &nbsp; Long: 82.98°</div>
+
+          <div class="map-tools">
+            <span>＋</span><span>－</span><span>⛶</span><span>▤</span><span>📈</span><span>⤓</span><span>⛶</span>
+          </div>
+
+          <svg viewBox="0 0 800 480" class="watershed-svg" preserveAspectRatio="none">
+            <polygon points="80,120 250,60 450,55 620,90 750,180 720,300 640,400 480,440 340,430 220,400 140,320 90,220"
+              fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+            <path d="M400,60 C420,140 380,220 420,280 C450,330 400,380 380,430" stroke="#0b3d91" stroke-width="6" fill="none"/>
+            <path d="M400,150 C300,180 250,230 200,260" stroke="#2f78e0" stroke-width="3" fill="none"/>
+            <path d="M420,220 C520,240 580,270 640,300" stroke="#2f78e0" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-col">
+
+        <div class="panel">
+          <div class="panel-header">
+            <span>🔀 PROCESS FLOW</span>
+            <button class="link-btn">View All</button>
+          </div>
+          <div class="process-grid">
+            <div class="process-step">
+              <div class="p-icon" style="background:#e9e3fb;color:#7c3aed">🗄️</div>
+              <span class="check">✔</span>
+              <p>1. Data<br>Collection</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#e3f6ee;color:#22a559">⛰️</div>
+              <span class="check">✔</span>
+              <p>2. Terrain<br>Analysis</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#e1eefe;color:#2f78e0">💧</div>
+              <span class="check">✔</span>
+              <p>3. Hydrology<br>Analysis</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#e6f0fb;color:#3b82f6">🌧️</div>
+              <span class="check">✔</span>
+              <p>4. Rainfall<br>Analysis</p>
+            </div>
+            <div class="arrow">›</div>
+          </div>
+          <div class="process-grid row2">
+            <div class="process-step">
+              <div class="p-icon" style="background:#e3f6ee;color:#22a559">⚙️</div>
+              <span class="check">✔</span>
+              <p>5. Runoff<br>(HEC-HMS)</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#e1eefe;color:#2f78e0">🌊</div>
+              <span class="check">✔</span>
+              <p>6. Hydraulic<br>(HEC-RAS)</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#ffe9d6;color:#f5821f">🛡️</div>
+              <span class="check">✔</span>
+              <p>7. Risk<br>Assessment</p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="process-step">
+              <div class="p-icon" style="background:#f1eef9;color:#6b7280">📄</div>
+              <span class="check pending">⟳</span>
+              <p>8. Report<br>Generation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><span>🖥️ MODEL STATUS</span></div>
+          <div class="model-row">
+            <span class="model-icon" style="background:#e3f6ee;color:#22a559">💧</span>
+            <div class="model-text">
+              <strong>HEC-HMS</strong>
+              <small>Peak Discharge : 1,245.50 m³/s</small>
+            </div>
+            <span class="pill completed">Completed</span>
+          </div>
+          <div class="model-row">
+            <span class="model-icon" style="background:#e1eefe;color:#2f78e0">🌊</span>
+            <div class="model-text">
+              <strong>HEC-RAS 2D</strong>
+              <small>Simulation Time : 02:18:45</small>
+            </div>
+            <span class="pill completed">Completed</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM ROW -->
+    <section class="bottom-row">
+
+      <div class="panel">
+        <div class="panel-header"><span>📈 RAINFALL - IDF CURVE</span><span class="dot-menu">⋯</span></div>
+        <svg viewBox="0 0 420 260" class="chart-svg">
+          <line x1="40" y1="20" x2="40" y2="220" stroke="#ccc"/>
+          <line x1="40" y1="220" x2="400" y2="220" stroke="#ccc"/>
+          <text x="4" y="24" class="axis-label">160</text>
+          <text x="4" y="74" class="axis-label">120</text>
+          <text x="10" y="124" class="axis-label">80</text>
+          <text x="10" y="174" class="axis-label">40</text>
+          <text x="18" y="222" class="axis-label">0</text>
+          <text x="30" y="240" class="axis-label">5</text>
+          <text x="70" y="240" class="axis-label">15</text>
+          <text x="110" y="240" class="axis-label">30</text>
+          <text x="160" y="240" class="axis-label">60</text>
+          <text x="210" y="240" class="axis-label">120</text>
+          <text x="260" y="240" class="axis-label">180</text>
+          <text x="310" y="240" class="axis-label">360</text>
+          <text x="350" y="240" class="axis-label">720</text>
+          <text x="385" y="240" class="axis-label">1440</text>
+          <text x="150" y="255" class="axis-title">Duration (minutes)</text>
+          <path d="M50,40 Q120,90 400,140" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+          <path d="M50,55 Q120,105 400,155" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <path d="M50,70 Q120,120 400,168" fill="none" stroke="#f7c331" stroke-width="2.5"/>
+          <path d="M50,85 Q120,135 400,180" fill="none" stroke="#f5721f" stroke-width="2.5"/>
+          <path d="M50,100 Q120,150 400,192" fill="none" stroke="#e02020" stroke-width="2.5"/>
+          <path d="M50,115 Q120,160 400,200" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+        </svg>
+        <div class="chart-legend">
+          <span><i style="background:#7c3aed"></i>2 Year</span>
+          <span><i style="background:#2563eb"></i>5 Year</span>
+          <span><i style="background:#f7c331"></i>10 Year</span>
+          <span><i style="background:#f5721f"></i>25 Year</span>
+          <span><i style="background:#e02020"></i>50 Year</span>
+          <span><i style="background:#8b5cf6"></i>100 Year</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span>📊 PEAK DISCHARGE (m³/s)</span><span class="dot-menu">⋯</span></div>
+        <div class="bar-chart">
+          <div class="bar-col"><div class="bar-value">581.2</div><div class="bar" style="height:36%;background:#3fa0e8"></div><div class="bar-label">2 Yr</div></div>
+          <div class="bar-col"><div class="bar-value">732.6</div><div class="bar" style="height:46%;background:#22a559"></div><div class="bar-label">5 Yr</div></div>
+          <div class="bar-col"><div class="bar-value">876.3</div><div class="bar" style="height:55%;background:#f7c331"></div><div class="bar-label">10 Yr</div></div>
+          <div class="bar-col"><div class="bar-value">1,032.7</div><div class="bar" style="height:65%;background:#f5721f"></div><div class="bar-label">25 Yr</div></div>
+          <div class="bar-col"><div class="bar-value">1,145.9</div><div class="bar" style="height:72%;background:#e02020"></div><div class="bar-label">50 Yr</div></div>
+          <div class="bar-col"><div class="bar-value">1,245.5</div><div class="bar" style="height:80%;background:#7c3aed"></div><div class="bar-label">100 Yr</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span>🗂️ LAYER CONTROL</span></div>
+        <ul class="layer-list">
+          <li><input type="checkbox" checked><span>Watershed Boundary</span><i class="slider on"></i></li>
+          <li><input type="checkbox" checked><span>Sub-Watersheds</span><i class="slider on"></i></li>
+          <li><input type="checkbox" checked><span>Stream Network</span><i class="slider on"></i></li>
+          <li><input type="checkbox" checked><span>Flood Depth (100 Yr)</span><i class="slider on"></i></li>
+          <li><input type="checkbox"><span>Flood Velocity (100 Yr)</span><i class="slider off"></i></li>
+          <li><input type="checkbox" checked><span>LULC</span><i class="slider off"></i></li>
+          <li><input type="checkbox" checked><span>Soil</span><i class="slider on"></i></li>
+          <li><input type="checkbox" checked><span>Risk Map</span><i class="slider on"></i></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span>⚡ QUICK ACTIONS</span></div>
+        <div class="quick-actions">
+          <button style="background:#e0356b"><span>➕</span>New Project</button>
+          <button style="background:#2f78e0"><span>⬆️</span>Upload Data</button>
+          <button style="background:#22a559"><span>▶️</span>Run All Models</button>
+          <button style="background:#7c3aed"><span>👁️</span>View Results</button>
+          <button style="background:#17b8a6"><span>⬇️</span>Export Maps</button>
+          <button style="background:#f5821f"><span>📄</span>Generate Report</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- FOOTER FEATURE STRIP -->
+    <section class="feature-strip">
+      <div class="feature"><span class="f-icon" style="background:#f1e9fe;color:#7c3aed">🖥️</span><div><strong>Integrated Platform</strong><small>All Modules in One Place</small></div></div>
+      <div class="feature"><span class="f-icon" style="background:#e1eefe;color:#2f78e0">⚙️</span><div><strong>Automated Modeling</strong><small>HEC-HMS + HEC-RAS Fully Automated</small></div></div>
+      <div class="feature"><span class="f-icon" style="background:#e3f6ee;color:#22a559">⛰️</span><div><strong>Terrain Analysis</strong><small>DEM, Slope, Aspect, Flow Accumulation</small></div></div>
+      <div class="feature"><span class="f-icon" style="background:#ffe9d6;color:#f5821f">⚡</span><div><strong>Real-time Processing</strong><small>Fast &amp; Accurate High Performance</small></div></div>
+      <div class="feature"><span class="f-icon" style="background:#e6f0fb;color:#3b82f6">🌐</span><div><strong>Advanced Visualization</strong><small>2D / 3D Maps &amp; Charts Interactive WebGIS</small></div></div>
+      <div class="feature"><span class="f-icon" style="background:#e3f6ee;color:#0d9c95">📑</span><div><strong>Smart Reports</strong><small>PDF, Excel, Maps Professional Reports</small></div></div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
